@@ -1,6 +1,6 @@
 [package]
 name = "schem-studio"
-version = "0.3.0"
+version = "0.3.1"
 description = "Schem Studio: blockout schematic maker for Create"
 authors = ["schem-studio"]
 edition = "2024"
