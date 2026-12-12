@@ -1,0 +1,21 @@
+[package]
+name = "schemstudio-installer"
+version = "1.0.0"
+edition = "2021"
+description = "Schem Studio installer: always installs the latest release from GitHub"
+license = "MIT"
+
+[[bin]]
+name = "SchemStudio-Installer"
+path = "src/main.rs"
+
+[dependencies]
+ureq = { version = "2", features = ["json"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,13 @@
+node_modules
+dist
+src-tauri/target
+src-tauri/gen
+installer/target
+tests/out
+tests/shots
+# scanned Minecraft/mod textures: copyrighted, never committed (each user scans their own modpack)
+public/assets
+# dev-only extractor that depends on a private research repo
+tools
+*.key
+*.password
