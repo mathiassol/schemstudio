@@ -36,6 +36,7 @@ export const COMMANDS: Command[] = [
   { id: "file.save", label: "Save to library", group: "File", keys: "Ctrl+S", run: () => void A.save() },
   { id: "file.library", label: "Open library", group: "File", keys: "Ctrl+O", run: () => st().set({ libraryOpen: true }) },
   { id: "file.import", label: "Import .nbt schematic", group: "File", keys: "Ctrl+I", run: () => void A.importNbt() },
+  { id: "file.model", label: "3D model → blocks (glb, obj, stl, fbx)", group: "File", keys: "Ctrl+Shift+I", run: () => void import("./modelImport").then((m) => m.openModel()) },
   { id: "file.export", label: "Export .nbt as…", group: "File", keys: "Ctrl+Shift+E", run: () => void A.exportAs() },
   { id: "file.send", label: "Send to game", group: "File", keys: "Ctrl+E", run: () => void A.sendToGame() },
   { id: "file.folder", label: "Choose game folder…", group: "File", run: () => st().set({ settingsOpen: true }) },

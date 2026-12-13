@@ -17,6 +17,8 @@ import { CommandPalette, ContextMenu } from "@/ui/Overlays";
 import { LibraryDialog } from "@/ui/Panels";
 import { ProfilesDialog, SetupScreen } from "@/ui/Profiles";
 import { UpdateBar } from "@/ui/UpdateBar";
+import { ModelImportPanel } from "@/ui/ModelImport";
+import { openModel } from "@/app/modelImport";
 
 const TOOL_KEYS: Record<string, ToolId> = { v: "select", b: "pencil", l: "line", c: "curve", u: "shape", p: "polygon", e: "extrude", k: "fill", i: "picker", m: "measure" };
 const MODE_KEYS = { "1": "place", "2": "add", "3": "erase", "4": "paint" } as const;
@@ -56,6 +58,7 @@ function onKey(e: KeyboardEvent) {
     if (k === "n") { A.newProject(); return handled(); }
     if (k === "e" && e.shiftKey) { A.exportAs(); return handled(); }
     if (k === "e") { A.sendToGame(); return handled(); }
+    if (k === "i" && e.shiftKey) { openModel(); return handled(); }
     if (k === "i") { A.importNbt(); return handled(); }
     if (k === "a") { A.selAll(); return handled(); }
     if (k === "l") { A.selLinked(s.hover); return handled(); }
@@ -167,6 +170,7 @@ export default function App() {
       </div>
       <LibraryDialog />
       <ProfilesDialog />
+      <ModelImportPanel />
       <ContextMenu />
       <CommandPalette />
       <Toaster theme="dark" position="bottom-right" toastOptions={{ style: { background: "#303030", border: "1px solid #3d3d3d", color: "#e5e5e5", borderRadius: 6 } }} />

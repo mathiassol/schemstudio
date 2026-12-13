@@ -17,6 +17,7 @@ import { toggleMaximize, toggleXray } from "@/app/commands";
 import * as A from "@/app/actions";
 import { BlockIcon } from "./BlockIcon";
 import { SendTargetPicker } from "./Profiles";
+import { openModel } from "@/app/modelImport";
 import { checkForUpdates } from "./UpdateBar";
 
 const APP_VERSION = import.meta.env.PACKAGE_VERSION as string;
@@ -54,6 +55,7 @@ export function TopBar() {
           <MenuItem icon={<Save size={14} />} keys="Ctrl+S" onSelect={A.save}>Save to library</MenuItem>
           <MenuSep />
           <MenuItem icon={<Import size={14} />} keys="Ctrl+I" onSelect={() => A.importNbt()}>Import .nbt schematic…</MenuItem>
+          <MenuItem icon={<Box size={14} />} keys="Ctrl+Shift+I" onSelect={() => openModel()}>3D model → blocks (glb, obj, stl, fbx)…</MenuItem>
           <MenuItem icon={<Download size={14} />} keys="Ctrl+Shift+E" onSelect={A.exportAs}>Export .nbt as…</MenuItem>
           <MenuItem icon={<Send size={14} />} keys="Ctrl+E" onSelect={A.sendToGame}>Send to game</MenuItem>
           <MenuSep />

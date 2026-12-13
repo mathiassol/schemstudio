@@ -18,6 +18,11 @@ game; Schem Studio is for the big shapes.
 - **Send to game** (Ctrl+E): writes `<name>.nbt` into the chosen profile's `schematics` folder, with Simulated
   honey glue over the whole craft and a physics assembler on the highest point (both optional). Open it in game with
   the Schematic Table.
+- **3D model → blocks** (Ctrl+Shift+I): load a `.glb`, `.gltf`, `.obj` (+ `.mtl` and textures), `.stl` or `.fbx`, set the
+  size in blocks, the up axis and the turn, hollow shell or solid, and how many different blocks to use. Colours come
+  from the textures, materials and vertex colours, are reduced to that many (k-means in Lab colour space) and matched
+  to the nearest block of a block set (Clean: concrete/wool/terracotta/planks/stone, all Minecraft, or every mod block).
+  Click any block in the palette to swap it (closest colours first, or search). Live ghost preview; Place = one undo step.
 - **Library** of your projects with thumbnails; import any `.nbt`.
 
 ## Install
